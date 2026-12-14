@@ -14,7 +14,13 @@ const template = (source, fields) => source.replace(/\{\{(\w+)\}\}/g, (_, key) =
 });
 const layout = await readFile('src/templates/layout.html', 'utf8');
 const header = await readFile('src/templates/header.html', 'utf8');
-const footer = await readFile('src/templates/footer.html', 'utf8');
+const footerTemplate = await readFile('src/templates/footer.html', 'utf8');
+const integrations = await readFile('src/templates/integrations.html', 'utf8');
+const searchTemplate = await readFile('src/templates/search.html', 'utf8');
+const searchPages = {
+  '/blog/': { label: 'Buscar no blog', placeholder: 'Ex.: agenda, estoque ou recepção' },
+  '/faq/': { label: 'Buscar perguntas frequentes', placeholder: 'Ex.: implantação, suporte ou acesso' },
+};
 const allPages = await json('src/pages.json');
 const faq = await json('faq/faq.json');
 const posts = (await json('blog/posts.json')).filter(post => post.status !== 'draft');
@@ -24,11 +30,25 @@ const nav = [
   ['/funcionalidades/', 'Funcionalidades'], ['/quem-somos/', 'Quem somos'],
   ['/blog/', 'Blog'], ['/faq/', 'FAQ'], ['/contato/', 'Contato'],
 ];
+const socialProfiles = [
+  { label: 'Instagram', icon: 'instagram', url: 'https://www.instagram.com/ebrainclinic/' },
+  { label: 'LinkedIn', icon: 'linkedin', url: 'https://www.linkedin.com/company/ebrain-software-medico/' },
+  { label: 'Facebook', icon: 'facebook', url: 'https://www.facebook.com/ebrainclinicsoft' },
+  { label: 'YouTube', icon: 'youtube', url: 'https://www.youtube.com/channel/UCDxbfWfER-N1QXDWm-_GTxw' },
+];
+const socialLinks = [
+  ...socialProfiles, { label: 'WhatsApp', icon: 'whatsapp', url: 'https://wa.me/553598296854' },
+];
+const footer = template(footerTemplate, {
+  social: socialLinks.map(({ label, icon, url }) =>
+    `<li><a href="${html(url)}" aria-label="${html(label)}"><img src="/assets/icons/flaticon/${icon}.svg" width="20" height="20" alt=""></a></li>`,
+  ).join('\n'),
+});
 const organization = {
   '@type': 'Organization', '@id': absolute('/#organizacao'), name: 'ebrain',
   legalName: 'EBRAIN CLINIC LTDA', url: absolute('/'), logo: absolute('/assets/img/frame-2.svg'),
   email: 'suporte@ebrain.solutions',
-  sameAs: ['https://www.instagram.com/ebrainclinic/', 'https://www.linkedin.com/company/ebrain-software-medico/', 'https://www.facebook.com/ebrainclinicsoft', 'https://www.youtube.com/channel/UCDxbfWfER-N1QXDWm-_GTxw'],
+  sameAs: socialProfiles.map(profile => profile.url),
 };
 const website = { '@type': 'WebSite', '@id': absolute('/#site'), url: absolute('/'), name: 'ebrain', inLanguage: 'pt-BR', publisher: { '@id': organization['@id'] } };
 const isDate = value => /^\d{4}-\d{2}-\d{2}$/.test(value || '') && !Number.isNaN(Date.parse(value)) && new Date(value).toISOString().startsWith(value);
@@ -40,7 +60,7 @@ const faqItems = path => faqSelected(path).flatMap(group => group.items);
 const faqHtml = path => faqSelected(path).map(group => `
   <section class="faq-group" id="${html(group.id)}">
     <${path === '/faq/' ? 'h2' : 'h3'}>${html(group.title)}</${path === '/faq/' ? 'h2' : 'h3'}>
-    ${group.items.map(item => `<details id="${html(item.id)}"><summary>${html(item.question)}</summary><p>${html(item.answer)}</p></details>`).join('\n')}
+    ${group.items.map(item => `<details id="${html(item.id)}"${path === '/faq/' ? ' data-search-item' : ''}><summary>${html(item.question)}</summary><p>${html(item.answer)}</p></details>`).join('\n')}
   </section>`).join('\n');
 
 async function output(path, value) {
@@ -100,6 +120,7 @@ async function render(page, content) {
   <meta name="twitter:description" content="${html(page.description)}">
   <meta name="twitter:image" content="${html(image)}">
   <meta name="twitter:image:alt" content="${html(page.imageAlt ?? 'Painel do sistema de gestão ebrain')}">
+  ${Object.hasOwn(searchPages, page.path) ? '<script defer src="/assets/search.js"></script>' : ''}
   ${page.post ? `<meta property="article:published_time" content="${page.post.date}">
   <meta property="article:modified_time" content="${page.modified}">` : ''}
   <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>`;
@@ -142,7 +163,7 @@ const postPath = post => `/blog/${post.slug}/`;
 const dateLabel = date => new Intl.DateTimeFormat('pt-BR', {
   day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
 }).format(new Date(date));
-const postCards = selected => selected.map(post => `<article class="post-card">
+const postCards = selected => selected.map(post => `<article class="post-card" data-search-item="${html((post.tags ?? []).join(' '))}">
   ${imageTag(post.image)}
   <div><p class="eyebrow">${html(post.category)}</p><h2><a href="${postPath(post)}">${html(post.title)}</a></h2><p>${html(post.description)}</p>
   <time datetime="${post.date}">${dateLabel(post.date)}</time></div></article>`).join('\n');
@@ -156,7 +177,12 @@ for (const [path, page] of Object.entries(allPages)) {
   let content = await readFile(`src/pages/${page.source}.html`, 'utf8');
   const faqSlot = '<!-- faq -->';
   if (faqSelected(path).length && !content.includes(faqSlot)) throw new Error(`Ponto de inserção de FAQ ausente: ${path}`);
-  content = content.replace(faqSlot, faqHtml(path)).replace('<!-- posts -->', () => postCards(posts));
+  content = content.replace(faqSlot, () => faqHtml(path))
+    .replace('<!-- posts -->', () => postCards(posts))
+    .replace('<!-- integrations -->', () => integrations);
+  if (Object.hasOwn(searchPages, path)) {
+    content = content.replace('<!-- search -->', () => template(searchTemplate, searchPages[path]));
+  }
   const schema = path === '/' ? [{
     '@type': 'SoftwareApplication', name: 'ebrain', applicationCategory: 'BusinessApplication',
     operatingSystem: 'Web', url: absolute('/'), description: page.description,

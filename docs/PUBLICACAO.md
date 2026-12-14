@@ -8,7 +8,7 @@ Aponte o DNS somente quando a equipe estiver pronta para substituir o WordPress.
 
 ## Como o conteúdo vira páginas
 
-`scripts/build.mjs` usa Node.js para gerar o HTML com um cabeçalho e rodapé compartilhados. A listagem de artigos, o detalhamento de cada post, as perguntas da FAQ e o feed são gerados durante o build. Os editores podem atualizar `blog/posts.json` diariamente. Cada alteração aprovada e publicada em `main` recria o conteúdo. O build não produz artigos por conta própria. O JSON com os posts publicados e o da FAQ também ficam disponíveis para leitura.
+`scripts/build.mjs` usa Node.js para gerar o HTML com um cabeçalho e rodapé compartilhados. A listagem de artigos, o detalhamento de cada post, as perguntas da FAQ e o feed são gerados durante o build. O comando `npm run serve` faz o primeiro build e observa alterações nos arquivos de páginas, templates, imagens, blog, FAQ e gerador. Ao concluir cada novo build, recarregue a prévia no navegador. Os editores podem atualizar `blog/posts.json` diariamente. Cada alteração aprovada e publicada em `main` recria o conteúdo. O build não produz artigos por conta própria. O JSON com os posts publicados e o da FAQ também ficam disponíveis para leitura.
 
 ## SEO e qualidade
 

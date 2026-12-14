@@ -79,6 +79,16 @@ hr { border: 0; border-top: 1px solid var(--edge); }
 .logos { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem; }
 .logos li { background: #fff; border: 1px solid var(--edge); border-radius: .65rem; display: grid; place-items: center; padding: .65rem 1rem; min-height: 3.25rem; }
 .logos img { max-width: 105px; max-height: 27px; width: auto; }
+.partner-logos li:has(a) { padding: 0; }
+.partner-logos a {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 3.25rem;
+  padding: .65rem 1rem;
+  border-radius: inherit;
+}
+.partner-logos a:hover { background: var(--mint); }
 .feature { padding-block: 2rem; border-bottom: 1px solid var(--edge); scroll-margin-top: 1rem; }
 .feature img { width: 100%; border-radius: var(--round); }
 .feature:nth-of-type(even) > img { grid-column: 1; grid-row: 1; }
@@ -90,6 +100,22 @@ hr { border: 0; border-top: 1px solid var(--edge); }
 .cta { padding: clamp(1.4rem, 5vw, 3.5rem); background: var(--mint); border-radius: var(--round); }
 .cta img { max-height: 17rem; margin-inline: auto; object-fit: contain; }
 .faq-page, .article { max-width: 54rem; }
+.content-search { max-width: 34rem; margin-block: 1.5rem; }
+.content-search label { display: block; font-weight: 700; margin-bottom: .45rem; }
+.search-field { position: relative; }
+.search-field img { position: absolute; inset: 50% auto auto .85rem; transform: translateY(-50%); pointer-events: none; }
+.search-field input {
+  width: 100%;
+  min-height: 44px;
+  padding: .65rem .8rem .65rem 2.55rem;
+  border: 1px solid var(--muted);
+  border-radius: .65rem;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+.search-field input::placeholder, .search-status { color: var(--muted); }
+.search-status { margin: .35rem 0 0; font-size: .9rem; }
 .faq-group { margin-block: 1.75rem; }
 details { border: 1px solid var(--edge); border-radius: .65rem; margin-block: .5rem; }
 summary { cursor: pointer; font-weight: 700; padding: .85rem 1rem; min-height: 44px; }
@@ -108,6 +134,17 @@ details > ul { padding-left: 2.25rem; }
 .footer-brand { background: #fff; border-radius: .5rem; padding: .35rem .55rem; margin-bottom: .75rem; }
 .site-footer h2 { color: #fff; font-size: 1.15rem; }
 .site-footer li { margin-bottom: .35rem; }
+.social-nav ul { display: flex; flex-wrap: wrap; gap: .35rem; }
+.social-nav li { margin: 0; }
+.social-nav a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #6d968b;
+  border-radius: .65rem;
+}
+.social-nav a:hover { background: #244d43; }
 .footer-bottom { border-top: 1px solid #487169; margin-top: 1.75rem; padding-block: 1rem; gap: .75rem; justify-content: space-between; }
 .footer-bottom nav { display: flex; flex-wrap: wrap; gap: 1rem; font-size: .88rem; }
 @media (max-width: 740px) {

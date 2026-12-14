@@ -64,7 +64,11 @@ for (const [route, page] of expected) {
       if (node.tagName === 'img') assert.notEqual(attr(node, 'alt'), undefined, 'imagem sem alt');
       assert.ok(!['iframe','object','embed','form'].includes(node.tagName), `incorporação inesperada: ${node.tagName}`);
       assert.ok(!node.attrs?.some(a => /^on/i.test(a.name)), 'evento inline');
-      if (node.tagName === 'script') assert.equal(attr(node, 'type'), 'application/ld+json');
+      if (node.tagName === 'script' && attr(node, 'type') !== 'application/ld+json') {
+        assert.ok(['/blog/', '/faq/'].includes(route));
+        assert.equal(attr(node, 'src'), '/assets/search.js');
+        assert.equal(attr(node, 'defer'), '');
+      }
       const srcset = attr(node, 'srcset')?.split(',').map(value => value.trim().split(/\s/)[0]) ?? [];
       const links = [attr(node, 'href'), attr(node, 'src'), ...srcset];
       if (node.tagName === 'meta' && ['og:image','twitter:image'].includes(attr(node, 'property') ?? attr(node, 'name'))) links.push(attr(node, 'content'));
@@ -77,6 +81,14 @@ for (const [route, page] of expected) {
           assert.ok(documents.get(dest.pathname).elements.some(el => attr(el, 'id') === decodeURIComponent(dest.hash.slice(1))), link);
         }
       }
+    }
+    if (route === '/') {
+      assert.deepEqual(
+        elements.filter(node => node.tagName === 'ul' && attr(node, 'class') === 'logos partner-logos')
+          .flatMap(node => (node.childNodes ?? []).filter(child => child.tagName === 'li')
+            .map(child => child.childNodes?.some(n => n.tagName === 'a'))),
+        Array(11).fill(true),
+      );
     }
   });
 }
