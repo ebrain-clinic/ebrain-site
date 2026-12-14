@@ -2,7 +2,7 @@
 
 ## GitHub Pages e domínio
 
-Em **Settings → Pages → Build and deployment**, selecione **GitHub Actions**. O fluxo valida pull requests no Linux e no Windows e envia `dist/` ao GitHub Pages após a validação de `main`. O endereço final é `https://www.ebrain.clinic`. Configure o domínio personalizado em **Settings → Pages** e permita HTTPS. O `CNAME` versionado registra o domínio esperado no artefato. A configuração do domínio também precisa existir no GitHub.
+Em **Settings → Pages → Build and deployment**, selecione **GitHub Actions**. O fluxo valida pull requests no Ubuntu e envia `dist/` ao GitHub Pages após a validação de `main`. O endereço final é `https://www.ebrain.clinic`. Configure o domínio personalizado em **Settings → Pages** e permita HTTPS. O `CNAME` versionado registra o domínio esperado no artefato. A configuração do domínio também precisa existir no GitHub.
 
 Aponte o DNS somente quando a equipe estiver pronta para substituir o WordPress. Valide o domínio e siga as instruções do GitHub Pages para **www** e para o domínio sem **www**, caso queira redirecioná-lo. Preserve os registros de e-mail e de outros subdomínios. Para a prévia local use `npm run build` e `npm run serve`. O site usa caminhos a partir da raiz e espera o domínio final para publicação.
 
