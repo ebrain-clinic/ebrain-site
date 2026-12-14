@@ -12,7 +12,9 @@ npm run validate
 npm run serve
 ```
 
-Abra [a prévia local](http://127.0.0.1:4173/). O comando `npm run serve` compila o site ao iniciar e reconstrói `dist/` quando você altera páginas, templates, imagens, blog, FAQ ou o gerador. Atualize o navegador para ver as mudanças. No PowerShell, se o Windows bloquear o script `npm.ps1`, use `npm.cmd` no lugar de `npm`. Em sistemas com Make, os atalhos são `make build`, `make validate`, `make serve` e `make lighthouse`.
+Abra [a prévia local](http://127.0.0.1:4173/). O comando `npm run serve` compila o site em `dist-preview/` ao iniciar e refaz o build quando você altera páginas, templates, imagens, blog, FAQ ou o gerador. Atualize o navegador para ver as mudanças. Encerre-o de outro terminal com `make stop` ou `npm run stop`. No PowerShell, se o Windows bloquear o script `npm.ps1`, use `npm.cmd` no lugar de `npm`. Em sistemas com Make, os atalhos são `make build`, `make validate`, `make serve`, `make stop` e `make lighthouse`.
+
+A [proposta de layout da página inicial](http://127.0.0.1:4173/proposta-layout/) está disponível na prévia local. O build de publicação gera `dist/` com as páginas públicas.
 
 | Quero editar | Onde |
 | --- | --- |

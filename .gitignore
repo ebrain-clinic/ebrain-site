@@ -1,4 +1,6 @@
 /dist/
+/dist-preview/
+/.serve.json
 /node_modules/
 /.lighthouseci/
 .DS_Store

@@ -8,7 +8,7 @@ const slugs = [
 module.exports = {
   ci: {
     collect: {
-      startServerCommand: 'npm run serve',
+      startServerCommand: 'npm run serve -- --static',
       startServerReadyPattern: '4173',
       url: slugs.map(slug => 'http://127.0.0.1:4173/' + slug),
       numberOfRuns: 1,

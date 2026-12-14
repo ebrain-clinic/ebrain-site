@@ -8,6 +8,7 @@
     "validate": "npm run build && node --test",
     "test": "npm run validate",
     "serve": "node scripts/serve.mjs",
+    "stop": "node scripts/serve-control.mjs stop",
     "lighthouse": "npm run build && lhci autorun"
   },
   "devDependencies": {
