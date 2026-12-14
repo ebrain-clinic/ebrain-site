@@ -1,0 +1,17 @@
+{
+  "name": "ebrain-site",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "validate": "npm run build && node --test",
+    "test": "npm run validate",
+    "serve": "node scripts/serve.mjs",
+    "lighthouse": "npm run build && lhci autorun"
+  },
+  "devDependencies": {
+    "@lhci/cli": "0.15.1",
+    "parse5": "7.3.0"
+  }
+}

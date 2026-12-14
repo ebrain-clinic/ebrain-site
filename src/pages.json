@@ -1,0 +1,256 @@
+{
+  "/": {
+    "label": "Início",
+    "description": "Sistema de gestão para clínicas médicas, de estética e dermatologia. Conheça a agenda, o prontuário, o financeiro e a IA do ebrain.",
+    "source": "home",
+    "seoTitle": "ebrain | Sistema para clínicas de estética e dermatologia",
+    "image": "/assets/img/ebrain-og.jpg"
+  },
+  "/funcionalidades/": {
+    "label": "Funcionalidades",
+    "description": "Conheça agenda, prontuário eletrônico, financeiro, estoque, marketing e automações com inteligência artificial no ebrain.",
+    "source": "funcionalidades",
+    "image": "/assets/img/funcionalidades-ebrain-3x.webp",
+    "imageAlt": "Telas do sistema ebrain"
+  },
+  "/quem-somos/": {
+    "label": "Quem somos",
+    "description": "Conheça a história e os valores do ebrain, sistema de gestão para clínicas do Alliance Group.",
+    "source": "quem-somos",
+    "image": "/assets/img/ebrain-quem-somos.webp",
+    "imageAlt": "Equipe ebrain"
+  },
+  "/contato/": {
+    "label": "Contato",
+    "description": "Fale com o ebrain para tirar dúvidas sobre o sistema, implantação ou suporte. Consulte WhatsApp, e-mail e endereço.",
+    "source": "contato"
+  },
+  "/agende-uma-demonstracao/": {
+    "label": "Agende uma demonstração",
+    "description": "Converse com a equipe ebrain e agende uma demonstração do sistema de gestão para a sua clínica.",
+    "source": "agende-uma-demonstracao"
+  },
+  "/blog/": {
+    "label": "Blog",
+    "description": "Leia artigos da equipe ebrain sobre gestão de clínicas, agenda, prontuário, estoque e operação em estética e dermatologia.",
+    "source": "blog"
+  },
+  "/faq/": {
+    "label": "Perguntas frequentes",
+    "description": "Veja respostas para as principais dúvidas sobre uso, planos, treinamento, suporte, segurança e funcionalidades do ebrain.",
+    "source": "faq"
+  },
+  "/404.html": {
+    "label": "Página não encontrada",
+    "description": "O endereço informado não foi encontrado. Volte ao site do ebrain.",
+    "source": "404",
+    "noindex": true
+  },
+  "/politica-de-privacidade/": {
+    "label": "Política de Privacidade",
+    "description": "Leia a Política de Privacidade do ebrain e saiba como são tratadas suas informações.",
+    "source": "politica-de-privacidade"
+  },
+  "/politica-de-cookies-br/": {
+    "label": "Política de Cookies (BR)",
+    "description": "Consulte a Política de Cookies do site ebrain no Brasil.",
+    "source": "politica-de-cookies-br"
+  },
+  "/termos-de-uso/": {
+    "label": "Termos de Uso",
+    "description": "Leia os Termos de Uso e Responsabilidade da plataforma ebrain.",
+    "source": "termos-de-uso"
+  },
+  "/aula-iamkt/": {
+    "label": "Aula sobre IA e marketing",
+    "description": "Assista à aula original sobre marketing para clínicas.",
+    "source": "aula-iamkt",
+    "noindex": true
+  },
+  "/lp-aula-ia-mkt/": {
+    "label": "Aula de marketing para clínicas",
+    "description": "Material da campanha sobre gestão e marketing para clínicas.",
+    "source": "lp-aula-ia-mkt",
+    "noindex": true
+  },
+  "/lp-campanha-dez-jan-2026-webinar-vj/": {
+    "label": "Webinar sobre marketing para clínicas",
+    "description": "Arquivo da campanha de dezembro e janeiro de 2026.",
+    "source": "lp-campanha-dez-jan-2026-webinar-vj",
+    "noindex": true
+  },
+  "/lp-ano-novo/": {
+    "label": "Campanha de Ano Novo",
+    "description": "Arquivo da campanha de Ano Novo para clínicas de estética e dermatologia.",
+    "source": "lp-ano-novo",
+    "noindex": true
+  },
+  "/lp-ano-novo-vj/": {
+    "label": "Campanha de Ano Novo via WhatsApp",
+    "description": "Arquivo da campanha de gestão para estética e dermatologia.",
+    "source": "lp-ano-novo-vj",
+    "noindex": true
+  },
+  "/lp-ano-novo-obg/": {
+    "label": "Confirmação da campanha de Ano Novo",
+    "description": "Página de confirmação da campanha de Ano Novo.",
+    "source": "lp-ano-novo-obg",
+    "noindex": true
+  },
+  "/obrigado-pelo-contato/": {
+    "label": "Obrigado pelo contato!",
+    "description": "Página de confirmação de contato com o ebrain.",
+    "source": "obrigado-pelo-contato",
+    "noindex": true
+  },
+  "/jet-popup/video-depoimento/": {
+    "label": "Vídeo de depoimento",
+    "description": "Endereço histórico do componente de vídeo de depoimento do ebrain.",
+    "source": "jet-popup__video-depoimento",
+    "noindex": true
+  },
+  "/jet-popup/black-friday-2026/": {
+    "label": "Black Friday 2026",
+    "description": "Endereço histórico da campanha Black Friday 2026 do ebrain.",
+    "source": "jet-popup__black-friday-2026",
+    "noindex": true
+  },
+  "/equipe/dr-abdo-salomao/": {
+    "label": "Equipe",
+    "description": "Endereço histórico do site ebrain. Conheça o sistema de gestão para clínicas.",
+    "source": "legacy-home",
+    "noindex": true
+  },
+  "/equipe/dr-alexandre-filippo/": {
+    "label": "Equipe",
+    "description": "Endereço histórico do site ebrain. Conheça o sistema de gestão para clínicas.",
+    "source": "legacy-home",
+    "noindex": true
+  },
+  "/equipe/dr-andre-marinho/": {
+    "label": "Equipe",
+    "description": "Endereço histórico do site ebrain. Conheça o sistema de gestão para clínicas.",
+    "source": "legacy-home",
+    "noindex": true
+  },
+  "/equipe/dr-renato-soriani/": {
+    "label": "Equipe",
+    "description": "Endereço histórico do site ebrain. Conheça o sistema de gestão para clínicas.",
+    "source": "legacy-home",
+    "noindex": true
+  },
+  "/equipe/dra-alice-weber/": {
+    "label": "Equipe",
+    "description": "Endereço histórico do site ebrain. Conheça o sistema de gestão para clínicas.",
+    "source": "legacy-home",
+    "noindex": true
+  },
+  "/equipe/dra-ana-carolina-rocha/": {
+    "label": "Equipe",
+    "description": "Endereço histórico do site ebrain. Conheça o sistema de gestão para clínicas.",
+    "source": "legacy-home",
+    "noindex": true
+  },
+  "/equipe/dra-isabel-martinez/": {
+    "label": "Equipe",
+    "description": "Endereço histórico do site ebrain. Conheça o sistema de gestão para clínicas.",
+    "source": "legacy-home",
+    "noindex": true
+  },
+  "/equipe/": {
+    "label": "Equipe",
+    "description": "Conteúdo de equipe no arquivo do site ebrain.",
+    "source": "equipe",
+    "noindex": true
+  },
+  "/videos/angela-2/": {
+    "label": "Vídeos",
+    "description": "Endereço histórico do site ebrain. Conheça o sistema de gestão para clínicas.",
+    "source": "legacy-home",
+    "noindex": true
+  },
+  "/videos/angela-3/": {
+    "label": "Vídeos",
+    "description": "Endereço histórico do site ebrain. Conheça o sistema de gestão para clínicas.",
+    "source": "legacy-home",
+    "noindex": true
+  },
+  "/videos/angela-4/": {
+    "label": "Vídeos",
+    "description": "Endereço histórico do site ebrain. Conheça o sistema de gestão para clínicas.",
+    "source": "legacy-home",
+    "noindex": true
+  },
+  "/videos/angela-5/": {
+    "label": "Vídeos",
+    "description": "Endereço histórico do site ebrain. Conheça o sistema de gestão para clínicas.",
+    "source": "legacy-home",
+    "noindex": true
+  },
+  "/videos/angela-6/": {
+    "label": "Vídeos",
+    "description": "Endereço histórico do site ebrain. Conheça o sistema de gestão para clínicas.",
+    "source": "legacy-home",
+    "noindex": true
+  },
+  "/videos/angela/": {
+    "label": "Vídeos",
+    "description": "Endereço histórico do site ebrain. Conheça o sistema de gestão para clínicas.",
+    "source": "legacy-home",
+    "noindex": true
+  },
+  "/videos/": {
+    "label": "Vídeos",
+    "description": "Conteúdo de vídeos no arquivo do site ebrain.",
+    "source": "videos",
+    "noindex": true
+  },
+  "/depoimentos/nome-2/": {
+    "label": "Depoimentos",
+    "description": "Endereço histórico do site ebrain. Conheça o sistema de gestão para clínicas.",
+    "source": "legacy-home",
+    "noindex": true
+  },
+  "/depoimentos/nome-3/": {
+    "label": "Depoimentos",
+    "description": "Endereço histórico do site ebrain. Conheça o sistema de gestão para clínicas.",
+    "source": "legacy-home",
+    "noindex": true
+  },
+  "/depoimentos/nome-4/": {
+    "label": "Depoimentos",
+    "description": "Endereço histórico do site ebrain. Conheça o sistema de gestão para clínicas.",
+    "source": "legacy-home",
+    "noindex": true
+  },
+  "/depoimentos/nome-5/": {
+    "label": "Depoimentos",
+    "description": "Endereço histórico do site ebrain. Conheça o sistema de gestão para clínicas.",
+    "source": "legacy-home",
+    "noindex": true
+  },
+  "/depoimentos/nome/": {
+    "label": "Depoimentos",
+    "description": "Endereço histórico do site ebrain. Conheça o sistema de gestão para clínicas.",
+    "source": "legacy-home",
+    "noindex": true
+  },
+  "/depoimentos/": {
+    "label": "Depoimentos",
+    "description": "Conteúdo de depoimentos no arquivo do site ebrain.",
+    "source": "depoimentos",
+    "noindex": true
+  },
+  "/indicacao/haroldo-pelegrin/": {
+    "label": "Simples e intuitivo: sua gestão mais fácil e eficiente",
+    "description": "Conheça o ebrain e veja como o sistema apoia a gestão de clínicas.",
+    "source": "indicacao__haroldo-pelegrin",
+    "noindex": true
+  },
+  "/indicacao/": {
+    "label": "Indicações",
+    "description": "Conteúdo de indicações no arquivo do site ebrain.",
+    "source": "indicacao",
+    "noindex": true
+  }
+}

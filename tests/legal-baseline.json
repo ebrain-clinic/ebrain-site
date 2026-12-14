@@ -1,0 +1,17 @@
+{
+  "politica-de-privacidade": {
+    "url": "https://www.ebrain.clinic/politica-de-privacidade/",
+    "textSha256": "a863f1fe837bc949adea084433206583456dc09c68d03d41c64284b6b2039753",
+    "characters": 6209
+  },
+  "politica-de-cookies-br": {
+    "url": "https://www.ebrain.clinic/politica-de-cookies-br/",
+    "textSha256": "5522b4c74e77e3e2c24c01cdab87d2b0332b42d94e24ee599cdec67ef09ea993",
+    "characters": 12807
+  },
+  "termos-de-uso": {
+    "url": "https://www.ebrain.clinic/termos-de-uso/",
+    "textSha256": "0d9bae32adfe1055c46d900a703d056808ac37e2e75b59515639fd3ba7056216",
+    "characters": 42534
+  }
+}

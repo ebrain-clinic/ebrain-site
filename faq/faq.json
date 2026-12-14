@@ -1,0 +1,147 @@
+[
+  {
+    "id": "uso",
+    "title": "Uso e acesso ao sistema",
+    "pages": [
+      "/"
+    ],
+    "items": [
+      {
+        "id": "uso-1",
+        "question": "O ebrain é 100% online?",
+        "answer": "Sim. Você acessa de qualquer dispositivo, sem necessidade de instalação."
+      },
+      {
+        "id": "uso-2",
+        "question": "Consigo acessar pelo celular?",
+        "answer": "Sim, via navegador ou aplicativo."
+      },
+      {
+        "id": "uso-3",
+        "question": "O sistema precisa de internet rápida?",
+        "answer": "Não. O ebrain é leve e otimizado, funcionando bem mesmo em conexões médias."
+      }
+    ]
+  },
+  {
+    "id": "implantacao",
+    "title": "Planos e implantação",
+    "pages": [
+      "/"
+    ],
+    "items": [
+      {
+        "id": "implantacao-1",
+        "question": "O ebrain tem planos diferentes?",
+        "answer": "Sim. Oferecemos o Plano e-Residente, o Starter e opções avançadas para clínicas consolidadas."
+      },
+      {
+        "id": "implantacao-2",
+        "question": "Como funciona a implantação?",
+        "answer": "Nossa equipe acompanha cada etapa, desde a configuração até o primeiro uso."
+      },
+      {
+        "id": "implantacao-3",
+        "question": "Como é feito o treinamento?",
+        "answer": "De forma personalizada, com videoaulas, suporte em tempo real e sessões específicas por função."
+      },
+      {
+        "id": "implantacao-4",
+        "question": "Posso migrar meus dados de outro sistema?",
+        "answer": "Sim. A equipe ebrain realiza a migração com total segurança e rapidez."
+      },
+      {
+        "id": "implantacao-5",
+        "question": "E se eu quiser cancelar o serviço?",
+        "answer": "O processo é simples e sem custo. Enviamos sua base de dados rapidamente."
+      }
+    ]
+  },
+  {
+    "id": "atendimento",
+    "title": "Suporte e atendimento",
+    "pages": [
+      "/funcionalidades/"
+    ],
+    "items": [
+      {
+        "id": "atendimento-1",
+        "question": "O suporte tem custo adicional?",
+        "answer": "Não. O suporte está incluído em todos os planos, sem cobranças extras."
+      },
+      {
+        "id": "atendimento-2",
+        "question": "Quais são os canais de suporte?",
+        "answer": "Chat, videochamada e uma biblioteca completa de tutoriais e videoaulas."
+      },
+      {
+        "id": "atendimento-3",
+        "question": "O suporte funciona em quais horários?",
+        "answer": "Nossa equipe está disponível em horário comercial, com retorno rápido em todos os canais."
+      },
+      {
+        "id": "atendimento-4",
+        "question": "O que acontece se eu tiver um problema durante o expediente?",
+        "answer": "O time ebrain entra em contato imediatamente para resolver, inclusive por chamada de vídeo se necessário."
+      }
+    ]
+  },
+  {
+    "id": "seguranca",
+    "title": "Segurança e dados",
+    "pages": [
+      "/funcionalidades/"
+    ],
+    "items": [
+      {
+        "id": "seguranca-1",
+        "question": "Como o ebrain protege meus dados e dos pacientes?",
+        "answer": "Todos os dados são criptografados e armazenados em nuvem segura, conforme a LGPD."
+      },
+      {
+        "id": "seguranca-2",
+        "question": "Quem tem acesso às informações da clínica?",
+        "answer": "Apenas usuários autorizados, com controle de permissão individual."
+      },
+      {
+        "id": "seguranca-3",
+        "question": "O sistema faz backup automático?",
+        "answer": "Sim. Backups são realizados regularmente para garantir segurança e integridade das informações."
+      },
+      {
+        "id": "seguranca-4",
+        "question": "O que acontece com meus dados se eu encerrar o contrato?",
+        "answer": "Você recebe sua base de dados completa, sem custos e em prazo curto."
+      }
+    ]
+  },
+  {
+    "id": "recursos",
+    "title": "Funcionalidades e relatórios",
+    "pages": [
+      "/funcionalidades/"
+    ],
+    "items": [
+      {
+        "id": "recursos-1",
+        "question": "O ebrain emite notas fiscais eletrônicas?",
+        "answer": "Sim, com integração ao módulo financeiro."
+      },
+      {
+        "id": "recursos-2",
+        "question": "É possível gerar relatórios personalizados?",
+        "answer": "Sim. Você cria relatórios sob medida de finanças, atendimentos, estoque e marketing."
+      },
+      {
+        "id": "recursos-3",
+        "question": "O sistema mostra métricas de desempenho da clínica?",
+        "answer": "Sim. O painel traz indicadores e dashboards atualizados em tempo real."
+      },
+      {
+        "id": "recursos-4",
+        "question": "Posso automatizar campanhas de marketing?",
+        "answer": "Sim. O ebrain conta com uma IA que cria e gerencia campanhas automáticas com base em objetivos definidos."
+      }
+    ]
+  }
+]
