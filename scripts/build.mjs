@@ -2,6 +2,8 @@ import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 
 const domain = 'https://www.ebrain.clinic';
+const preview = process.argv.includes('--preview');
+const buildFolder = preview ? 'dist-preview' : 'dist';
 const defaultImage = '/assets/img/ebrain-og.jpg';
 const html = (value) => String(value).replace(/[&<>"']/g, char => (
   { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]
@@ -64,13 +66,13 @@ const faqHtml = path => faqSelected(path).map(group => `
   </section>`).join('\n');
 
 async function output(path, value) {
-  const target = join('dist', path);
+  const target = join(buildFolder, path);
   await mkdir(dirname(target), { recursive: true });
   await writeFile(target, value);
 }
 
 function breadcrumbs(page) {
-  if (page.path === '/' || page.path === '/404.html') return [];
+  if (page.landing || page.path === '/' || page.path === '/404.html') return [];
   return [
     { path: '/', name: 'Início' },
     ...(page.parent ? [page.parent] : []),
@@ -120,6 +122,7 @@ async function render(page, content) {
   <meta name="twitter:description" content="${html(page.description)}">
   <meta name="twitter:image" content="${html(image)}">
   <meta name="twitter:image:alt" content="${html(page.imageAlt ?? 'Painel do sistema de gestão ebrain')}">
+  ${page.stylesheet ? `<link rel="stylesheet" href="${html(page.stylesheet)}">` : ''}
   ${Object.hasOwn(searchPages, page.path) ? '<script defer src="/assets/search.js"></script>' : ''}
   ${page.post ? `<meta property="article:published_time" content="${page.post.date}">
   <meta property="article:modified_time" content="${page.modified}">` : ''}
@@ -168,10 +171,10 @@ const postCards = selected => selected.map(post => `<article class="post-card" d
   <div><p class="eyebrow">${html(post.category)}</p><h2><a href="${postPath(post)}">${html(post.title)}</a></h2><p>${html(post.description)}</p>
   <time datetime="${post.date}">${dateLabel(post.date)}</time></div></article>`).join('\n');
 
-await rm('dist', { recursive: true, force: true });
-await mkdir('dist');
-await cp('src/assets', 'dist/assets', { recursive: true });
-await cp('CNAME', 'dist/CNAME');
+await rm(buildFolder, { recursive: true, force: true });
+await mkdir(buildFolder);
+await cp('src/assets', join(buildFolder, 'assets'), { recursive: true });
+await cp('CNAME', join(buildFolder, 'CNAME'));
 await output('.nojekyll', '');
 for (const [path, page] of Object.entries(allPages)) {
   let content = await readFile(`src/pages/${page.source}.html`, 'utf8');
@@ -189,6 +192,15 @@ for (const [path, page] of Object.entries(allPages)) {
     publisher: { '@id': organization['@id'] },
   }] : [];
   await render({ path, ...page, schema }, content);
+}
+if (preview) {
+  const content = await readFile('src/pages/proposta-layout.html', 'utf8');
+  await output('proposta-layout/layout.css', await readFile('src/pages/proposta-layout.css', 'utf8'));
+  await render({
+    path: '/proposta-layout/', label: 'A clínica flui. Você cuida.',
+    description: 'Explore o ebrain, sistema de gestão para clínicas de estética e dermatologia.',
+    noindex: true, landing: true, stylesheet: '/proposta-layout/layout.css',
+  }, content.replace('<!-- integrations -->', () => integrations));
 }
 for (const post of posts) {
   const path = postPath(post);
@@ -230,4 +242,4 @@ await output('blog/feed.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <atom:link href="${domain}/blog/feed.xml" rel="self" type="application/rss+xml"/>
 ${posts.map(post => `<item><title>${html(post.title)}</title><link>${absolute(postPath(post))}</link><guid>${absolute(postPath(post))}</guid><pubDate>${new Date(post.date).toUTCString()}</pubDate><description>${html(post.description)}</description></item>`).join('\n')}
 </channel></rss>\n`);
-console.log(`${routes.size} páginas estáticas, ${posts.length} artigos e ${faqItems('/faq/').length} perguntas geradas em dist/.`);
+console.log(`${routes.size} páginas estáticas, ${posts.length} artigos e ${faqItems('/faq/').length} perguntas geradas em ${buildFolder}/.`);

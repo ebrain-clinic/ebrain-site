@@ -1,15 +1,21 @@
 import { createReadStream, watch } from 'node:fs';
-import { stat } from 'node:fs/promises';
+import { rm, stat, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { spawn } from 'node:child_process';
+import { randomUUID } from 'node:crypto';
 import { extname, resolve, sep } from 'node:path';
 
 const port = Number(process.env.PORT || 4173);
-const root = resolve('dist');
+const staticMode = process.argv.includes('--static');
+const root = resolve(staticMode ? 'dist' : 'dist-preview');
 const watchedPaths = ['src', 'blog', 'faq', 'scripts/build.mjs', 'CNAME'];
 let buildTimer;
 let building = false;
 let buildAgain = false;
+let stopping = false;
+let buildChild;
+const watchers = [];
+const controlToken = randomUUID();
 
 function build() {
   if (building) {
@@ -17,13 +23,15 @@ function build() {
     return;
   }
   building = true;
-  const child = spawn(process.execPath, ['scripts/build.mjs'], { stdio: 'inherit' });
-  child.on('error', error => {
+  buildChild = spawn(process.execPath, ['scripts/build.mjs', '--preview'], { stdio: 'inherit' });
+  buildChild.on('error', error => {
     console.error('Não foi possível iniciar o build:', error);
   });
-  child.on('exit', code => {
+  buildChild.on('exit', code => {
+    buildChild = undefined;
     building = false;
-    if (code === 0) console.log('Site atualizado em dist/. Recarregue a página para ver as mudanças.');
+    if (stopping) return;
+    if (code === 0) console.log('Site atualizado. Recarregue a página para ver as mudanças.');
     else console.error(`Build falhou (código ${code}). O servidor continua ativo.`);
     if (buildAgain) {
       buildAgain = false;
@@ -32,16 +40,19 @@ function build() {
   });
 }
 
-build();
-for (const path of watchedPaths) {
-  const isDirectory = (await stat(path)).isDirectory();
-  watch(path, { recursive: isDirectory }, (_event, filename) => {
-    if (filename && (filename.startsWith('dist/') || filename.startsWith('dist\\'))) return;
-    clearTimeout(buildTimer);
-    buildTimer = setTimeout(build, 200);
-  }).on('error', error => {
-    console.error(`Não foi possível observar mudanças em ${path}:`, error.message);
-  });
+if (staticMode) {
+  await stat(root);
+} else {
+  build();
+  for (const path of watchedPaths) {
+    const isDirectory = (await stat(path)).isDirectory();
+    watchers.push(watch(path, { recursive: isDirectory }, () => {
+      clearTimeout(buildTimer);
+      buildTimer = setTimeout(build, 200);
+    }).on('error', error => {
+      console.error(`Não foi possível observar mudanças em ${path}:`, error.message);
+    }));
+  }
 }
 const types = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
@@ -50,9 +61,18 @@ const types = {
   '.txt': 'text/plain; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
 };
 
-createServer(async (req, res) => {
+const server = createServer(async (req, res) => {
   try {
     const { pathname } = new URL(req.url, 'http://127.0.0.1');
+    if (pathname === '/__serve_stop' && req.method === 'POST') {
+      if (req.headers['x-serve-token'] !== controlToken) {
+        res.writeHead(403).end();
+        return;
+      }
+      res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Servidor encerrado.');
+      stopServer();
+      return;
+    }
     const target = resolve(root, '.' + decodeURIComponent(pathname));
     if (target !== root && !target.startsWith(root + sep)) {
       res.writeHead(400).end();
@@ -75,4 +95,26 @@ createServer(async (req, res) => {
   } catch {
     res.writeHead(400).end();
   }
-}).listen(port, '127.0.0.1', () => console.log(`Prévia com atualização automática: http://127.0.0.1:${port}/`));
+});
+
+function stopServer() {
+  if (stopping) return;
+  stopping = true;
+  clearTimeout(buildTimer);
+  for (const watcher of watchers) watcher.close();
+  buildChild?.kill();
+  server.close(async () => {
+    await rm('.serve.json', { force: true });
+    console.log('Servidor parado.');
+    process.exit(0);
+  });
+}
+
+process.on('SIGINT', stopServer);
+process.on('SIGTERM', stopServer);
+
+server.listen(port, '127.0.0.1', async () => {
+  await writeFile('.serve.json', JSON.stringify({ port, token: controlToken }));
+  console.log(`Prévia: http://127.0.0.1:${port}/`);
+  if (!staticMode) console.log(`Proposta de layout: http://127.0.0.1:${port}/proposta-layout/`);
+});
