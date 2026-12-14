@@ -23,6 +23,7 @@ const text = node => {
 const normalized = node => text(node).replace(/\s+/gu, ' ').trim();
 const routeFile = path => join('dist', path, path.endsWith('/') ? 'index.html' : '');
 const expected = new Map(Object.entries(pages));
+expected.set('/proposta-layout/', { noindex: true });
 for (const post of posts) expected.set(`/blog/${post.slug}/`, { post });
 const documents = new Map();
 
@@ -65,8 +66,8 @@ for (const [route, page] of expected) {
       assert.ok(!['iframe','object','embed','form'].includes(node.tagName), `incorporação inesperada: ${node.tagName}`);
       assert.ok(!node.attrs?.some(a => /^on/i.test(a.name)), 'evento inline');
       if (node.tagName === 'script' && attr(node, 'type') !== 'application/ld+json') {
-        assert.ok(['/blog/', '/faq/'].includes(route));
-        assert.equal(attr(node, 'src'), '/assets/search.js');
+        const src = attr(node, 'src');
+        assert.ok(src === '/assets/analytics.js' || (src === '/assets/search.js' && ['/blog/', '/faq/'].includes(route)));
         assert.equal(attr(node, 'defer'), '');
       }
       const srcset = attr(node, 'srcset')?.split(',').map(value => value.trim().split(/\s/)[0]) ?? [];

@@ -193,7 +193,7 @@ for (const [path, page] of Object.entries(allPages)) {
   }] : [];
   await render({ path, ...page, schema }, content);
 }
-if (preview) {
+{
   const content = await readFile('src/pages/proposta-layout.html', 'utf8');
   await output('proposta-layout/layout.css', await readFile('src/pages/proposta-layout.css', 'utf8'));
   await render({

@@ -146,6 +146,11 @@ details > ul { padding-left: 2.25rem; }
 }
 .social-nav a:hover { background: #244d43; }
 .footer-bottom { border-top: 1px solid #487169; margin-top: 1.75rem; padding-block: 1rem; gap: .75rem; justify-content: space-between; }
+.cookie-settings { color: inherit; background: transparent; border: 0; padding: .4rem; text-decoration: underline; cursor: pointer; font: inherit; }
+.cookie-consent { position: fixed; z-index: 100; bottom: 1rem; left: 1rem; right: 1rem; max-width: 38rem; padding: 1.2rem; background: #fff; color: #142b25; border: 1px solid #55786a; border-radius: .75rem; box-shadow: 0 .5rem 2rem #0003; }
+.cookie-consent[hidden] { display: none; }
+.cookie-consent p { margin: 0 0 .8rem; }
+.cookie-consent button { min-height: 44px; padding: .5rem .8rem; border: 1px solid #075b50; border-radius: .4rem; background: #075b50; color: white; font: inherit; cursor: pointer; }
 .footer-bottom nav { display: flex; flex-wrap: wrap; gap: 1rem; font-size: .88rem; }
 @media (max-width: 740px) {
   .header-row { gap: .25rem .75rem; }

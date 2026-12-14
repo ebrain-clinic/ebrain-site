@@ -16,7 +16,7 @@ Aponte o DNS somente quando a equipe estiver pronta para substituir o WordPress.
 - O JSON-LD inclui organização e site, e conforme a página, software, perguntas frequentes, artigo e trilha de navegação. Não incluímos avaliações, preços ou ofertas sem comprovação. Dados estruturados ajudam a interpretar a página sem garantir resultados especiais.
 - Robôs encontram o sitemap em `/robots.txt`. Também há sitemap de compatibilidade nos endereços principais do WordPress e RSS em `/blog/feed.xml`. Páginas de confirmação, campanhas de arquivo, duplicatas e 404 ficam fora do sitemap e usam `noindex`.
 - O build publica 404 própria, texto semântico, navegação por teclado, FAQ com controles nativos, imagens locais, CSS responsivo e metadados no HTML inicial.
-- Os testes verificam a cobertura dos endereços antigos, links e âncoras internos, imagens, blog, FAQ, metadados, dados estruturados e os textos legais. O Lighthouse CI roda em mobile e desktop nas páginas principais, FAQ, um artigo e nos três documentos legais. Depois da troca do domínio, confirme as respostas HTTP, HTTPS e a indexação pelo Search Console.
+- Os testes verificam a cobertura dos endereços antigos, links e âncoras internos, imagens, blog, FAQ, metadados, dados estruturados e os textos legais. Execute o Lighthouse localmente em mobile e desktop nas páginas principais, FAQ, um artigo e nos três documentos legais. Depois da troca do domínio, confirme as respostas HTTP, HTTPS e a indexação pelo Search Console.
 
 ## Conteúdo que veio do WordPress
 
