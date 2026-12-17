@@ -171,3 +171,6 @@ details > ul { padding-left: 2.25rem; }
   .site-header nav a { font-size: .86rem; }
   .home-hero .hero-inner { padding-top: 2rem; }
 }
+
+.button.header-cta { --accent: #c04b00; }
+.button.header-cta:hover { background: #a33d00; border-color: #a33d00; }
